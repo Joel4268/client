@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tsimalazo Mada Tour - Parcs Nationaux</title>
+  <link rel="stylesheet" href="css/styles.css"> 
+ 
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="logo"><a href="index.html"><span>Tsimalazo</span>MadaTour</a></div>
+    <div class="actions">
+      <a href="#" class="btn-reservation" id="heroBookNow">Book Now</a>
+    </div>
+    <button id="menuToggle" class="menu-toggle">
+      <span id="burgerIcon">☰</span>
+      <span id="closeIcon">✖</span>
+    </button>
+    <ul class="menu" id="navMenu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="itineraries.html">Itineraries</a></li>
+      <li><a href="parks.html">National Parks</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    
+    <div class="language-dropdown" id="languageDropdown">
+      <ul>
+        <li data-lang="fr">Français</li>
+        </ul>
+    </div>
+  </header>
+
+
+<section class="parks">
+  <h2>Our National Parks</h2>
+  <div class="park-grid" id="parkGridContainer">
+    <div class="loading-message" id="loadingMessage">Chargement des parcs...</div>
+  </div>
+</section>
+
+
+<div class="reservation-form-container" id="reservationFormContainer">
+  <div class="reservation-form">
+    <span id="closeForm">&times;</span>
+    <h2>Park Reservation</h2>
+    <form>
+      <label>Full Name:</label>
+      <input type="text" placeholder="Your full name" required>
+      <label>Email:</label>
+      <input type="email" placeholder="Your email" required>
+      
+      <label>Selected Park:</label>
+      <select id="parkSelectOptions" required>
+        <option value="" disabled selected>Chargement des options...</option>
+      </select>
+      
+      <label>Visit Date:</label>
+      <input type="date" required>
+      <button type="submit" class="btn-submit">Send</button>
+    </form>
+  </div>
+</div>
+
+  <div id="toastContainer"></div>
+
+<!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Discover the most beautiful national parks with Tsimalazo Mada Tour. Nature, adventure, and authenticity!</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="parks.html">Parks</a></li>
+          <li><a href="itineraries.html">Itineraries</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p><i class="fa-solid fa-envelope"></i> Email: mamydauphinnicolasr@gmail.com</p>
+        <p><i class="fa-brands fa-whatsapp"></i> WhatsApp: +261 34 97 478 03</p>
+        <p><i class="fa-brands fa-facebook"></i> Facebook: Mamy Dauphin Nicolas Razanadraibe</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 Tsimalazo Mada Tour. All rights reserved.
+    </div>
+  </footer>
+
+ <script src="http://192.168.2.5:3000/socket.io/socket.io.js"></script>
+ <script src="./js/parks.js"></script>
+ 
+
+ <script>
+  // Gestion du formulaire modal (Mise à jour pour cibler les boutons générés dynamiquement)
+  const reservationModal = document.getElementById('reservationFormContainer');
+  const closeFormBtn = document.getElementById('closeForm');
+
+  // 1. Écouteur pour le bouton 'Book Now' dans l'en-tête
+  document.getElementById('heroBookNow').addEventListener('click', (e) => {
+      e.preventDefault();
+      reservationModal.style.display = 'flex';
+  });
+
+  // 2. Écouteur délégué pour les boutons 'Book Now' dans les cartes de parcs (générés dynamiquement)
+  document.getElementById('parkGridContainer').addEventListener('click', (e) => {
+    // Vérifie si l'élément cliqué ou un parent est un bouton de réservation
+    const btn = e.target.closest('.reserve-btn');
+    if (btn) {
+      e.preventDefault();
+      reservationModal.style.display = 'flex';
+      
+      // OPTIONNEL : Pré-remplir la sélection du parc dans la modale
+      const parkCard = btn.closest('.park-card');
+      if (parkCard) {
+        const parkName = parkCard.querySelector('h3').textContent;
+        const parkSelect = document.getElementById('parkSelectOptions');
+        if (parkSelect) {
+            // Cherche l'option correspondante et la sélectionne
+            for(let i = 0; i < parkSelect.options.length; i++) {
+                if (parkSelect.options[i].text === parkName) {
+                    parkSelect.value = parkName;
+                    break;
+                }
+            }
+        }
+      }
+    }
+  });
+
+  closeFormBtn.addEventListener('click', () => {
+    reservationModal.style.display = 'none';
+  });
+
+  window.addEventListener('click', (e) => {
+    if (e.target === reservationModal) {
+      reservationModal.style.display = 'none';
+    }
+  });
+ </script>
+</body>
+</html>
+ 

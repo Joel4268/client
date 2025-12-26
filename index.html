@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tsimalazo Mada Tour</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- Icônes FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <a href="index.html"><span>Tsimalazo</span>MadaTour</a>
+  </div>
+
+  <div class="actions">
+    <a href="#" class="btn-reservation">Book Now</a>
+  </div>
+
+  <button id="menuToggle" class="menu-toggle" aria-label="Menu">
+    <span id="burgerIcon">☰</span>
+    <span id="closeIcon">✖</span>
+  </button>
+
+  <ul class="menu" id="navMenu">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="itineraries.html">Itineraries</a></li>
+    <li><a href="parks.html">National Parks</a></li>
+    <li><a href="contact.html">Contact</a></li> 
+  </ul>
+
+
+
+
+</header>
+
+
+<section id="hero">
+  <h2>Discover Madagascar’s Wild Beauty</h2>
+  <h4>Travel with Safety & Comfort</h4>
+  <p>Experience breathtaking landscapes, unique biodiversity, and unforgettable adventures with Tsimalazo Mada Tour 2025!</p>
+</section>
+
+
+
+ <!-- FOOTER -->
+  <footer>
+  <div class="footer-container">
+    <div class="footer-col">
+      <h4>About</h4>
+      <p>Discover the most beautiful national parks with Tsimalazo Mada Tour. Nature, adventure, and authenticity!</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="parks.html">Parks</a></li>
+        <li><a href="itineraries.html">Itineraries</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p><i class="fa-solid fa-envelope"></i> Email: mamydauphinnicolasr@gmail.com</p>
+      <p><i class="fa-brands fa-whatsapp"></i> WhatsApp: +261 34 97 478 03</p>
+      <p><i class="fa-brands fa-facebook"></i> Facebook: Mamy Dauphin Nicolas Razanadraibe</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2025 Tsimalazo Mada Tour. All rights reserved.
+  </div>
+</footer>
+
+<script >
+  // NAVBAR TOGGLE
+
+const menuToggle = document.getElementById('menuToggle');
+const navMenu = document.getElementById('navMenu');
+const burgerIcon = document.getElementById('burgerIcon');
+const closeIcon = document.getElementById('closeIcon');
+
+menuToggle.addEventListener('click', () => {
+  const isActive = navMenu.classList.toggle('active');
+  burgerIcon.style.display = isActive ? 'none' : 'inline';
+  closeIcon.style.display = isActive ? 'inline' : 'none';
+});
+
+// Fermer menu au clic sur un lien
+document.querySelectorAll('#navMenu a').forEach(link => {
+  link.addEventListener('click', () => {
+    navMenu.classList.remove('active');
+    burgerIcon.style.display = 'inline';
+    closeIcon.style.display = 'none';
+  });
+});
+</script>
+</body>
+</html>
+
+
+
